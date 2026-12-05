@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIPASO | Pre-order food and reserve a table in Akure</title>
+<meta name="description" content="Pre-order your meal at CIPASO in Akure, pay by bank transfer and pick it up fresh when you arrive. Oba-Ile, Akure, after Second Gate, opposite the CAC Church in Oke Idalare.">
+<meta name="theme-color" content="#6b4226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b4226'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Georgia' font-weight='700' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/intro.css">
+<script src="js/intro.js"></script>
+</head>
+<body data-page="index.html">
+<div id="site-top"></div>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Akure · Oba-Ile</span>
+        <h1>Order ahead. <em>Arrive</em> to food that's ready.</h1>
+        <p class="hero-lead" id="hero-lead">Your go-to place for reservation and quick buying of food.</p>
+        <div class="hero-cta">
+          <a class="btn" href="menu.html">Pre-order now</a>
+          <a class="btn btn-ghost" href="track.html">Track my order</a>
+        </div>
+        <form class="booking-bar" id="booking-bar" aria-label="Choose when you will arrive">
+          <div><label for="b-date">Arrival date</label><input type="date" id="b-date" required></div>
+          <div><label for="b-time">Arrival time</label><select id="b-time" required></select></div>
+          <button class="btn" type="submit">See menu</button>
+        </form>
+      </div>
+
+      <div class="hero-media">
+        <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Photos"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>From the road to your table in three steps</h2>
+        <p>Travelling to us? Choose what you want, tell us when you will arrive, and it is cooked to be ready on time.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Pick your food and time</h3><p>Browse the menu, add what you like and choose the date and time you will reach us. Only dishes served at that time can be added.</p></div>
+        <div class="step"><h3>Pay by bank transfer</h3><p>You get our account number and an exact amount. Transfer, then upload your receipt right on the order page.</p></div>
+        <div class="step"><h3>Get your confirmation code</h3><p>Once our team confirms your payment you receive a unique code. Show it when you arrive and your food is served.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Popular right now</span>
+        <h2>Customer favourites</h2>
+        <p>A few of the dishes people order most. The full menu has much more.</p>
+      </div>
+      <div class="dish-grid" id="featured"></div>
+      <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="menu.html">See the full menu</a></p>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Take a look</span>
+        <h2>A taste of the place</h2>
+      </div>
+      <div class="strip" id="strip"></div>
+      <p style="margin-top:1.5rem"><a href="gallery.html"><b>View the whole gallery →</b></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container info-band">
+      <div class="card"><h3>📍 Find us</h3><p id="i-addr"></p><p style="margin-top:.6rem"><a id="i-map" target="_blank" rel="noopener"><b>Get directions ↗</b></a></p></div>
+      <div class="card"><h3>🕒 Opening hours</h3><p id="i-hours"></p></div>
+      <div class="card"><h3>☎️ Need help?</h3><p>Questions about an order or payment? Our team is a call away.</p><p style="margin-top:.6rem"><a href="help.html"><b>Contact us →</b></a></p></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/seed-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

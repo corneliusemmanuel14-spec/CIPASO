@@ -1,0 +1,96 @@
+/* Opening intro (CIPASO): a centered panel where the plate and cutlery gently fade in and out. No spinning. */
+
+/* Covers the page from the very first paint so nothing flashes before the intro mounts. */
+html.intro-on { overflow: hidden; }
+html.intro-on::before { content: ''; position: fixed; inset: 0; z-index: 9998; background: rgba(30, 18, 10, .72); }
+html.intro-ready::before { display: none; }
+
+.intro {
+  --r: clamp(88px, min(25vh, 29vw), 200px);   /* radius of the ring the cutlery sits on */
+  --p: calc(var(--r) * 1.12);                 /* plate size */
+  --i: clamp(38px, calc(var(--r) * .4), 68px);/* cutlery icon size */
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  padding: 0 clamp(10px, 3.2vw, 44px);        /* the small gaps left and right */
+  background: rgba(30, 18, 10, .72);
+  transition: opacity .7s ease;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.intro.leaving { opacity: 0; pointer-events: none; }
+
+.intro-panel {
+  position: relative; width: 100%; height: min(86vh, 800px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: radial-gradient(900px 420px at 50% 38%, #f5ebe3 0%, #fff 62%);
+  border-radius: 28px; box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
+  animation: introPanelIn .6s cubic-bezier(.2, .8, .2, 1) both;
+  transition: transform .7s ease;
+}
+.intro.leaving .intro-panel { transform: scale(.95); }
+
+.intro-skip {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  border: 1.5px solid #e5d8cc; background: #fff; color: #3b302a; border-radius: 99px;
+  padding: .4rem .95rem; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+}
+.intro-skip:hover { border-color: #6b4226; color: #6b4226; }
+.intro-skip:focus-visible { outline: 3px solid #6b4226; outline-offset: 2px; }
+
+/* ----- stage: plate in the middle, cutlery placed around it ----- */
+.intro-stage { position: relative; flex: 1; min-height: 0; }
+.intro-plate {
+  position: absolute; left: 50%; top: 50%; width: var(--p); height: var(--p);
+  margin: calc(var(--p) / -2) 0 0 calc(var(--p) / -2);
+  animation: introPlateIn .9s .1s ease both, introPlateFade 4.4s 1.2s ease-in-out infinite;
+}
+.intro-plate svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.intro-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }   /* stays still */
+.intro-item {
+  position: absolute; left: 0; top: 0; width: var(--i); height: var(--i); margin: calc(var(--i) / -2);
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));
+}
+/* each piece fades in, stays a moment, fades out, then comes back; the delays take turns */
+.intro-pop { display: block; width: 100%; height: 100%; opacity: 0; animation: introFade 4.2s var(--d) ease-in-out infinite both; }
+.intro-icon { display: block; width: 100%; height: 100%; }
+.intro-icon svg { width: 100%; height: 100%; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.intro-brand { color: #6b4226; }
+.intro-dark { color: #2f241d; }
+
+/* ----- welcome text ----- */
+.intro-text { text-align: center; padding: 0 1.25rem 1.5rem; }
+.intro-hello { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #75665c; animation: introUp .7s .5s both; }
+.intro-name { margin: .1em 0 .05em; font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: .02em; font-size: clamp(2.3rem, 7.2vw, 3.7rem); line-height: 1.05; color: #6b4226; animation: introUp .8s .7s both; }
+.intro-sub { margin: .3rem 0 0; font-size: .95rem; color: #5c4e45; animation: introUp .8s .95s both; }
+
+.intro-bar { height: 4px; background: #efe2d8; }
+.intro-bar span { display: block; height: 100%; background: #6b4226; transform-origin: left center; animation: introBar var(--dur, 8s) linear both; }
+
+@keyframes introFade {
+  0%   { opacity: 0; transform: translateY(10px) scale(.82); }
+  22%  { opacity: 1; transform: translateY(0) scale(1); }
+  58%  { opacity: 1; transform: translateY(0) scale(1); }
+  82%  { opacity: 0; transform: translateY(-8px) scale(.9); }
+  100% { opacity: 0; transform: translateY(-8px) scale(.9); }
+}
+@keyframes introPlateIn { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes introPlateFade { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.97); } }
+@keyframes introUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes introBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes introPanelIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 520px) {
+  .intro-panel { border-radius: 22px; height: min(84vh, 700px); }
+  .intro-sub { font-size: .85rem; }
+}
+@media (max-height: 520px) {
+  .intro { --r: clamp(70px, 22vh, 120px); }
+  .intro-sub { display: none; }
+}
+
+/* People who ask their device for less motion get a still version (same length). */
+@media (prefers-reduced-motion: reduce) {
+  .intro-plate, .intro-panel, .intro-bar span { animation: none; }
+  .intro-pop, .intro-hello, .intro-name, .intro-sub { animation: none; opacity: 1; }
+  .intro-bar span { transform: none; }
+}
